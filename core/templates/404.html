@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Page not found | ApnaServo{% endblock %}
+{% block body_class %}notfound-page{% endblock %}
+{% block content %}
+<section class="nf">
+  <div class="hero-bg"><span class="mesh m1"></span><span class="mesh m2"></span><span class="dots"></span></div>
+  <div class="nf-inner">
+    <div class="nf-art">
+      <div class="nf-num">
+        <span class="d d1">4</span>
+        <span class="d d0"><span class="gear"><svg class="i"><use href="#i-wrench"/></svg></span></span>
+        <span class="d d2">4</span>
+      </div>
+      <div class="glass nf-card"><span class="gi"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Address not found</b><small>Our pro looked everywhere</small></div></div>
+    </div>
+    <h1 class="h-in" style="--d:.2s">We couldn't find that page</h1>
+    <p class="h-in" style="--d:.35s">The link may be broken or the page may have moved. Let's get you back to something we can actually fix.</p>
+    <div class="nf-actions h-in" style="--d:.5s">
+      <a class="btn" href="{% url 'home' %}">Back to home</a>
+      <a class="btn-ghost" href="{% url 'home' %}#services">Browse services</a>
+    </div>
+    <ul class="nf-links h-in" style="--d:.65s">
+      <li><a href="{% url 'home' %}#app">App features</a></li>
+      <li><a href="{% url 'privacy' %}">Privacy</a></li>
+      <li><a href="{% url 'terms' %}">Terms</a></li>
+      <li><a href="mailto:{{ contact_email }}">Support</a></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

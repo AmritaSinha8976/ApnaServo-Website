@@ -1,0 +1,87 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ApnaServo | Home services at your doorstep{% endblock %}</title>
+  <meta name="description" content="{% block desc %}Book trusted electricians, plumbers, AC repair, cleaning and more with ApnaServo.{% endblock %}">
+  <link rel="icon" href="{% url 'favicon' %}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'core/img/favicon-32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'core/img/favicon-16.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'core/img/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% url 'webmanifest' %}">
+  <meta name="theme-color" content="#5e2528">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% include "core/_icons.html" %}
+
+<header class="nav" id="nav">
+  <a href="{% url 'home' %}" class="brand" aria-label="ApnaServo home"><img src="{% static 'core/img/logo-wordmark.png' %}" alt="ApnaServo" height="38"></a>
+  <nav>
+    <a href="{% url 'home' %}#services">Services</a>
+    <a href="{% url 'home' %}#app">App</a>
+    <a href="{% url 'home' %}#assured">Why us</a>
+    <a href="#partner" class="nav-partner" data-partner-open>Become a partner</a>
+    <a href="{% url 'home' %}#download" class="btn btn-small">Get the app</a>
+  </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+  <div class="foot-inner">
+    <a href="{% url 'home' %}" class="foot-brand" aria-label="ApnaServo home"><img src="{% static 'core/img/logo-wordmark.png' %}" alt="ApnaServo" height="52"></a>
+    <div class="cols">
+      <div data-reveal="up"><h5>ApnaServo</h5><a href="{% url 'home' %}#services">Services</a><a href="{% url 'home' %}#app">App features</a><a href="{% url 'home' %}#assured">Why ApnaServo</a></div>
+      <div data-reveal="up"><h5>For Partners</h5><a href="#partner" data-partner-open>Join as partner</a><a href="{% url 'home' %}#download">Partner app</a></div>
+      <div data-reveal="up"><h5>Learn More</h5><a href="{% url 'privacy' %}">Privacy</a><a href="{% url 'terms' %}">Terms of Service</a><a href="mailto:{{ contact_email }}">Help &amp; Support</a></div>
+      <div data-reveal="up"><h5>Get the app</h5>{% include "core/_stores.html" %}</div>
+    </div>
+    <hr>
+    <p class="legal">By continuing past this page, you agree to our <a href="{% url 'terms' %}">Terms of Service</a> and <a href="{% url 'privacy' %}">Privacy Policy</a>. &copy; {% now "Y" %} ApnaServo. All rights reserved.</p>
+  </div>
+</footer>
+<dialog class="pform" id="partner-dialog" aria-labelledby="pf-title">
+  <form method="post" action="{% url 'partner_apply' %}" id="partner-form" novalidate>
+    {% csrf_token %}
+    <button type="button" class="pf-close" data-partner-close aria-label="Close">&times;</button>
+    <h3 id="pf-title">Join ApnaServo as a partner</h3>
+    <p class="pf-sub">Tell us about your work. We'll contact you soon.</p>
+    <input type="text" name="website" class="pf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="pf-row">
+      <label>Full name *<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Phone *<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+    </div>
+    <div class="pf-row">
+      <label>City *<input name="city" required maxlength="80" autocomplete="address-level2"></label>
+      <label>Email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    </div>
+    <div class="pf-row">
+      <label>Profession *
+        <select name="profession" required>
+          <option value="">Select</option>
+          {% for p in professions %}<option>{{ p }}</option>{% endfor %}
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Experience
+        <select name="experience">
+          <option value="">Select</option><option>Less than 1 year</option><option>1-3 years</option><option>3-5 years</option><option>5+ years</option>
+        </select>
+      </label>
+    </div>
+    <label>What can you do as a professional?
+      <textarea name="about" rows="3" maxlength="1500" placeholder="e.g. AC gas refill, split AC installation, wiring, fan repair"></textarea>
+    </label>
+    <p class="pf-msg" id="pf-msg" role="status"></p>
+    <button type="submit" class="btn btn-big pf-submit">Submit</button>
+  </form>
+</dialog>
+<script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>

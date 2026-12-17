@@ -1,0 +1,50 @@
+{% extends "core/legal.html" %}
+{% block title %}Terms of Service | ApnaServo{% endblock %}
+{% block legal_title %}Terms of Service{% endblock %}
+{% block legal_content %}
+<p>These Terms of Service ("Terms") govern your use of the ApnaServo websites and mobile apps (the "Services"). By creating an account or booking a service, you agree to these Terms and to our <a href="{% url 'privacy' %}">Privacy Policy</a>.</p>
+
+<h2>1. About ApnaServo</h2>
+<p>ApnaServo is a platform that connects customers with independent service professionals ("Partners") for home and commercial services such as AC repair, electrical, plumbing, carpentry, painting, cleaning, laundry, pest control, appliance and RO service. Partners are independent providers and not employees of ApnaServo.</p>
+
+<h2>2. Eligibility and your account</h2>
+<p>You must be at least 18 and able to enter a binding contract. You are responsible for the accuracy of the information you provide, for keeping your login and OTPs confidential, and for all activity under your account.</p>
+
+<h2>3. Bookings</h2>
+<ul>
+  <li>The final amount may change if the actual work differs from what was described. The Partner will tell you before doing extra work.</li>
+  <li>Please be available at the booked address and slot. Share your OTP only with the Partner you booked, once they arrive.</li>
+  <li>Partners may reschedule or decline a booking in some cases. We will help you find another Partner.</li>
+</ul>
+
+<h2>4. Cancellations and rescheduling</h2>
+<p>You can cancel or reschedule from the app. A cancellation fee may apply if you cancel after a Partner has been assigned and is on the way, or if the Partner arrives and cannot access the location. Any fee is shown before you confirm.</p>
+
+<h2>5. Payments</h2>
+<p>You agree to pay the amount due for completed services using the payment methods offered in the app. Taxes are included or shown separately as required by law. Do not pay a Partner extra amounts outside the app unless agreed in writing in the booking.</p>
+
+<h2>6. Service quality and warranty</h2>
+<p>We expect Partners to perform work with reasonable skill and care. If you are unhappy with a completed job, report it through the app within the period shown for that service, and we will work with the Partner to resolve it, which may include a revisit. Any service-specific warranty is shown at the time of booking.</p>
+
+<h2>7. Your responsibilities</h2>
+<ul>
+  <li>Provide a safe working environment and accurate details about the issue.</li>
+  <li>Treat Partners respectfully. We may suspend accounts for abuse, fraud or misuse.</li>
+  <li>Do not use the Services for anything unlawful, or try to interfere with or reverse engineer them.</li>
+</ul>
+
+<h2>8. Limitation of liability</h2>
+<p>To the fullest extent permitted by law, ApnaServo is not liable for indirect or consequential losses, and our total liability for any claim relating to a booking is limited to the amount you paid for that booking. Nothing in these Terms limits liability that cannot be limited by law.</p>
+
+<h2>9. Intellectual property</h2>
+<p>The ApnaServo name, logo, apps and content belong to ApnaServo or its licensors. You may not copy or use them without our written permission.</p>
+
+<h2>10. Changes and termination</h2>
+<p>We may update the Services or these Terms. Continued use after an update means you accept the new Terms. You may stop using the Services and delete your account at any time. We may suspend or end access if you breach these Terms.</p>
+
+<h2>11. Governing law</h2>
+<p>These Terms are governed by the laws of India. Courts at the location of ApnaServo's registered office have jurisdiction, subject to any rights you have under consumer protection law.</p>
+
+<h2>12. Contact</h2>
+<p>For support or questions about these Terms: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>
+{% endblock %}

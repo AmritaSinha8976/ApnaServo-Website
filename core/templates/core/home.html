@@ -1,0 +1,113 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero stack" id="top">
+  <div class="hero-bg">
+    <span class="mesh m1" data-speed="-0.08"></span><span class="mesh m2" data-speed="0.06"></span>
+    <span class="dots"></span>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow h-in" style="--d:.05s"><svg class="i"><use href="#i-shield"/></svg>Book. Schedule. Track.</span>
+      <h1 class="h-in" style="--d:.15s">Home services,<br><span class="accent">at your doorstep.</span></h1>
+      <p class="h-in" style="--d:.3s">Skilled pros, at a time that suits you.</p>
+      <div class="store-row left h-in" style="--d:.45s">{% include "core/_stores.html" %}</div>
+      <ul class="trust h-in" style="--d:.6s">
+        <li><svg class="i"><use href="#i-calendar"/></svg>Easy scheduling</li>
+        <li><svg class="i"><use href="#i-lock"/></svg>OTP-secured visits</li>
+        <li><svg class="i"><use href="#i-receipt"/></svg>Track your bookings</li>
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="art-disc"></div>
+      <div class="hero-phone h-pop" style="--d:.35s"><img src="{% static 'core/img/shot-home.png' %}" alt="ApnaServo app"></div>
+      <div class="glass g1 h-left" style="--d:.8s"><span class="gi ok"><svg class="i"><use href="#i-check"/></svg></span><div><b>Booking confirmed</b><small>AC service, tomorrow 11:00</small></div></div>
+      <div class="glass g2 h-right" style="--d:1s"><span class="gi"><svg class="i"><use href="#i-pin"/></svg></span><div><b>Technician on the way</b><small>Arriving soon</small></div></div>
+      <div class="glass g3 h-left" style="--d:1.2s"><span class="gi"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Share OTP to start</b><small>Only your booked pro</small></div></div>
+    </div>
+  </div>
+  <a href="#better" class="scroll"><span>Scroll down</span><svg class="i"><use href="#i-arrow"/></svg></a>
+</section>
+
+<section class="partner stack" id="partner">
+  <div class="partner-card" data-reveal="up">
+    <div>
+      <span class="eyebrow plain">For service partners</span>
+      <h2>Want to join as a partner?</h2>
+      <p>Electrician, plumber, painter, cleaner or any other skill. Tell us what you do and our team will get in touch.</p>
+    </div>
+    <button type="button" class="btn btn-big" data-partner-open>Join as partner</button>
+  </div>
+</section>
+
+<section class="better stack" id="better">
+  <span class="swirl s1" data-speed="0.1"></span><span class="swirl s2" data-speed="-0.1"></span>
+  <h2 data-split>Better service for<br>more homes</h2>
+  <p class="lead" data-reveal="up">Skilled professionals and doorstep service for every home need, all from one app.</p>
+  <div class="stats" data-reveal="zoom">
+    {% for text, count, label, icon in stats %}
+    <div class="stat">
+      <div><strong>{% if count %}<span data-count="{{ count }}">{{ text }}</span>{% else %}{{ text }}{% endif %}</strong><span>{{ label }}</span></div>
+      <i><svg class="i"><use href="#i-{{ icon }}"/></svg></i>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="services stack" id="services">
+  <h2 data-split>What do you need fixed today?</h2>
+  <p class="lead" data-reveal="up">Pick a service and a time slot. We handle the rest.</p>
+  <div class="grid" data-stagger>
+    {% for name, icon, desc in services %}
+    <article class="card" data-reveal="auto"><div class="ico"><svg class="i"><use href="#i-{{ icon }}"/></svg></div><h3>{{ name }}</h3><p>{{ desc }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="app stack" id="app">
+  <h2 data-split>What's waiting for you<br>on the app?</h2>
+  <p class="lead" data-reveal="up">Our app is packed with features that make home services simple.</p>
+  <div class="stage">
+    <div class="side left">
+      {% for name, icon in features_left %}<div class="chip" data-reveal="fly-left" style="--i:{{ forloop.counter0 }}"><i><svg class="i"><use href="#i-{{ icon }}"/></svg></i><span>{{ name }}</span></div>{% endfor %}
+    </div>
+    <div class="phone" data-reveal="rise"><div class="screen"><img src="{% static 'core/img/shot-home.png' %}" alt="ApnaServo app home screen" id="shot"></div></div>
+    <div class="side right">
+      {% for name, icon in features_right %}<div class="chip" data-reveal="fly-right" style="--i:{{ forloop.counter0 }}"><i><svg class="i"><use href="#i-{{ icon }}"/></svg></i><span>{{ name }}</span></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="assured stack" id="assured">
+  <div class="curve top"></div>
+  <div class="assured-inner">
+    <div class="seal" data-reveal="zoom"><svg class="i"><use href="#i-shield"/></svg></div>
+    <h2 class="gold" data-reveal="up">ApnaServo Assured</h2>
+    <p class="gold-sub" data-reveal="up">Service you can trust, every single time</p>
+    <h4 data-reveal="up">ASSURED BENEFITS</h4>
+    <div class="benefits">
+      <div data-reveal="left"><i><svg class="i"><use href="#i-shield"/></svg></i><div><b>Skilled professionals</b><span>The right expert for every service</span></div></div>
+      <div data-reveal="up"><i><svg class="i"><use href="#i-lock"/></svg></i><div><b>OTP-secured visits</b><span>Only the pro you booked starts the job</span></div></div>
+      <div data-reveal="right"><i><svg class="i"><use href="#i-receipt"/></svg></i><div><b>Track every booking</b><span>Follow your booking status in the app</span></div></div>
+    </div>
+  </div>
+  <div class="curve bottom"></div>
+</section>
+
+<section class="download stack" id="download">
+  <div class="dl-card" data-reveal="zoom">
+    <div class="dl-text">
+      <h2 data-reveal="left">Download the app now!</h2>
+      <p data-reveal="left" style="--delay:.1s">Experience seamless service booking only on the ApnaServo app.</p>
+      <div class="store-row left" data-reveal="left" style="--delay:.2s">{% include "core/_stores.html" %}</div>
+    </div>
+    <div class="phone small" data-reveal="rise" style="--delay:.2s"><div class="screen qr-screen">
+      <p>Scan the QR code to<br>download the app</p>
+      <div class="qr">{{ qr_svg|safe }}</div>
+    </div></div>
+  </div>
+</section>
+{% endblock %}

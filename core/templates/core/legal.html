@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block body_class %}legal-page{% endblock %}
+{% block content %}
+<main class="legal-wrap">
+  <header class="legal-head">
+    <p class="eyebrow plain">Legal</p>
+    <h1>{% block legal_title %}{% endblock %}</h1>
+    <p class="muted">Last updated {{ legal_updated }}</p>
+  </header>
+  <div class="legal-body">
+    <aside class="toc"><h6>On this page</h6><ol id="toc"></ol></aside>
+    <article class="prose" id="prose">{% block legal_content %}{% endblock %}</article>
+  </div>
+</main>
+{% endblock %}
